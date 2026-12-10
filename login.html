@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-page">
+
+<header class="navbar">
+    <a href="productivity.html" class="logo">
+        Campus<span>Flow</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="productivity.html">Dashboard</a>
+        <a href="index.html#courses">Courses</a>
+        <a href="login.html" class="active">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<main class="register-container">
+    <div class="register-card">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Log In</h1>
+        <p class="register-description">Sign in to your CampusFlow account.</p>
+
+        <form id="loginForm" novalidate>
+            <div class="input-group">
+                <label for="loginEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                >
+            </div>
+
+            <button type="submit" class="primary-btn register-submit">
+                Log In
+            </button>
+
+            <p
+                id="loginMessage"
+                class="register-message"
+                aria-live="polite"
+            ></p>
+        </form>
+
+        <p class="login-link">
+            New to CampusFlow?
+            <a href="register.html">Create an account</a>
+        </p>
+    </div>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

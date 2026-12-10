@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Courses | CampusFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-page">
+<header class="navbar">
+    <a href="index.html" class="logo">Campus<span>Flow</span></a>
+    <nav class="nav-links">
+        <a href="index.html">Dashboard</a>
+        <a href="import-courses.html" class="active">Import Courses</a>
+    </nav>
+</header>
+
+<main class="register-container">
+    <div class="register-card">
+        <p class="eyebrow">COURSE DATA</p>
+        <h1>Import Old Courses</h1>
+        <p class="register-description">
+            Paste the course JSON copied from your old Live Server page.
+            Existing course names will be skipped.
+        </p>
+
+        <div class="input-group">
+            <label for="courseData">Course data (JSON)</label>
+            <textarea
+                id="courseData"
+                rows="10"
+                placeholder='[{"name":"Course name","instructor":"Instructor","status":"Active"}]'
+                style="width: 100%; padding: 12px; background: var(--surface-light); color: var(--text); border: 1px solid var(--border); border-radius: 7px;"
+            ></textarea>
+        </div>
+
+        <button id="importButton" class="primary-btn register-submit">
+            Import Courses
+        </button>
+        <p id="importMessage" class="register-message" aria-live="polite"></p>
+    </div>
+</main>
+
+<script>
+const importButton = document.getElementById("importButton");
+const courseData = document.getElementById("courseData");
+const importMessage = document.getElementById("importMessage");
+
+importButton.addEventListener("click", async () => {
+    const token = sessionStorage.getItem("campusFlowToken");
+
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    let oldCourses;
+
+    try {
+        oldCourses = JSON.parse(courseData.value);
+    } catch (error) {
+        importMessage.textContent = "That JSON could not be read. Please copy it again.";
+        importMessage.style.color = "#ef6464";
+        return;
+    }
+
+    if (!Array.isArray(oldCourses)) {
+        importMessage.textContent = "The pasted data must be a list of courses.";
+        importMessage.style.color = "#ef6464";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/courses/import", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify(oldCourses)
+        });
+
+        const result = await response.json();
+
+        if (response.status === 401) {
+            sessionStorage.removeItem("campusFlowToken");
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(result.message || "Import failed.");
+        }
+
+        importMessage.textContent =
+            `Imported ${result.importedCount} course(s); skipped ${result.skippedCount} duplicate or incomplete course(s).`;
+        importMessage.style.color = "#22c55e";
+    } catch (error) {
+        importMessage.textContent = error.message;
+        importMessage.style.color = "#ef6464";
+    }
+});
+</script>
+</body>
+</html>

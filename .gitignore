@@ -1,0 +1,13 @@
+# Local environment secrets
+.env
+backend/.env
+
+# Installed packages and generated files
+node_modules/
+backend/node_modules/
+npm-debug.log*
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db

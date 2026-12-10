@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Workspace | CampusFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="productivity.css">
+  <script src="productivity.js" defer></script>
+</head>
+<body class="productivity-page">
+  <header class="navbar productivity-nav">
+    <a href="productivity.html" class="logo">Campus<span>Flow</span></a>
+    <nav class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#readiness">Readiness</a>
+      <a href="#dsa">DSA</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#projects">Projects</a>
+      <a href="#internships">Internships</a>
+      <a href="#analytics">Analytics</a>
+      <a href="courses.html">Courses</a>
+      <button id="logoutButton" class="nav-logout">Log Out</button>
+    </nav>
+  </header>
+
+  <main class="workspace" id="overview">
+    <section class="workspace-welcome">
+      <div>
+        <p class="eyebrow">STUDENT WORKSPACE</p>
+        <h1 id="welcomeHeading">Welcome to CampusFlow</h1>
+        <p id="selectedCourseText" class="description"></p>
+      <form id="leetcodeForm" class="leetcode-link-form">
+        <label for="leetcodeUsername">Public LeetCode username</label>
+        <div class="leetcode-sync-row">
+          <input id="leetcodeUsername" name="username" maxlength="30" placeholder="Your LeetCode username" required>
+          <button class="primary-btn" type="submit">Sync solved count</button>
+        </div>
+        <p id="leetcodeStatsText" class="muted">Not connected yet.</p>
+      </form>
+      </div>
+      <p id="dailySummary" class="daily-summary">Loading today’s summary…</p>
+    </section>
+
+    <p id="appMessage" class="app-message" role="status" aria-live="polite"></p>
+
+    <section class="summary-grid" aria-label="Progress summary">
+      <article class="summary-card"><span id="totalSolvedLabel">Manually marked solved</span><strong id="totalSolved">0</strong></article>
+      <article class="summary-card"><span>Pending tasks due today</span><strong id="tasksDueToday">0</strong></article>
+      <article class="summary-card"><span>Active projects</span><strong id="activeProjects">0</strong></article>
+      <article class="summary-card"><span>Internship applications</span><strong id="applicationCount">0</strong></article>
+    </section>
+
+    <section id="readiness" class="workspace-section readiness-section">
+      <div class="section-title"><div><p class="eyebrow">CAREER CHECK-IN</p><h2>Internship readiness estimate</h2></div></div>
+      <div class="readiness-controls">
+        <label for="targetRole">Target internship role</label>
+        <select id="targetRole">
+          <option>Software Engineering Intern</option>
+          <option>Frontend Developer Intern</option>
+          <option>Backend Developer Intern</option>
+          <option>Full-Stack Developer Intern</option>
+          <option>Data Science Intern</option>
+        </select>
+      </div>
+      <div class="readiness-score-row"><strong id="readinessScore">0%</strong><div><h3 id="readinessLabel">Getting your estimate…</h3><p id="readinessSummary" class="muted"></p></div></div>
+      <div id="readinessBreakdown" class="readiness-breakdown"></div>
+      <p class="muted readiness-note">How it is estimated: problem solving scales to 150 solved questions; project evidence counts up to three role-matching linked repos, their status, and descriptions or technologies; task follow-through uses this week's tasks with deadlines. The role changes the category weights shown above. GitHub metadata is not a code review, and this estimate does not guarantee internship readiness.</p>
+    </section>
+
+    <section id="dsa" class="workspace-section">
+      <div class="section-title">
+        <div><p class="eyebrow">PRACTICE</p><h2>DSA Tracker</h2></div>
+        <p id="dsaProgress" class="muted"></p>
+      </div>
+      <form id="dsaForm" class="tracker-form">
+        <label>Problem name<input name="name" required maxlength="120" placeholder="Two Sum"></label>
+        <label>Platform<input name="platform" required maxlength="80" placeholder="LeetCode"></label>
+        <label>Topic<input name="topic" required maxlength="80" placeholder="Arrays"></label>
+        <label>Difficulty<select name="difficulty" required><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label>
+        <label>Next revision date<input name="revisionDate" type="date"></label>
+        <button class="primary-btn" type="submit">Add problem</button>
+      </form>
+      <div id="dsaList" class="item-grid"></div>
+    </section>
+
+    <section id="tasks" class="workspace-section">
+      <div class="section-title"><div><p class="eyebrow">PLAN</p><h2>Task Manager</h2></div>
+        <select id="taskFilter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select>
+      </div>
+      <form id="taskForm" class="tracker-form">
+        <label>Task<input name="title" required maxlength="140" placeholder="Finish dynamic programming notes"></label>
+        <label>Description<input name="description" maxlength="300" placeholder="Optional details"></label>
+        <label>Plan / deadline date<input name="deadline" type="date"></label>
+        <label>Repeat<select name="repeat"><option>None</option><option>Daily</option><option>Weekly</option></select></label>
+        <button class="primary-btn" type="submit">Add task</button>
+      </form>
+      <div id="taskList" class="item-list"></div>
+    </section>
+
+    <section id="projects" class="workspace-section">
+      <div class="section-title"><div><p class="eyebrow">BUILD</p><h2>Project Tracker</h2></div></div>
+      <form id="githubSyncForm" class="github-sync-form">
+        <label for="githubUsername">Import public repositories from GitHub</label>
+        <div class="github-sync-row"><input id="githubUsername" name="username" required maxlength="39" pattern="[A-Za-z0-9-]+" placeholder="Your GitHub username"><button class="primary-btn" type="submit">Sync repositories</button></div>
+        <p class="muted">Imports public repositories. Existing projects are skipped; forks and archived repositories are ignored.</p>
+      </form>
+      <form id="projectForm" class="tracker-form">
+        <label>Project name<input name="name" required maxlength="140" placeholder="CampusFlow"></label>
+        <label>Description<input name="description" maxlength="400" placeholder="What are you building?"></label>
+        <label>GitHub link<input name="githubUrl" type="url" placeholder="https://github.com/you/project"></label>
+        <label>Technologies<input name="technologies" placeholder="React, Node.js, MongoDB"></label>
+        <label>Status<select name="status"><option>Planned</option><option>In Progress</option><option>Completed</option></select></label>
+        <button class="primary-btn" type="submit">Add project</button>
+      </form>
+      <div id="projectList" class="item-grid"></div>
+    </section>
+
+    <section id="internships" class="workspace-section">
+      <div class="section-title"><div><p class="eyebrow">CAREER</p><h2>Internship Tracker</h2></div></div>
+      <form id="internshipForm" class="tracker-form">
+        <label>Company<input name="companyName" required maxlength="140" placeholder="Company name"></label>
+        <label>Role<input name="role" required maxlength="140" placeholder="Software Engineering Intern"></label>
+        <label>Application date<input name="applicationDate" type="date"></label>
+        <label>Status<select name="status"><option>Interested</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label>
+        <label>Interview date<input name="interviewDate" type="date"></label>
+        <label>Notes<input name="notes" maxlength="400" placeholder="Optional notes"></label>
+        <button class="primary-btn" type="submit">Add application</button>
+      </form>
+      <div id="internshipList" class="item-grid"></div>
+    </section>
+
+    <section id="analytics" class="workspace-section">
+      <div class="section-title"><div><p class="eyebrow">INSIGHTS</p><h2>Analytics</h2></div></div>
+      <div class="analytics-grid">
+        <article class="analytics-card daily-review-card">
+          <h3>Today's plan and end-of-day check-in</h3>
+          <p id="todayReviewStatus" class="daily-review-status"></p>
+          <p id="todayReviewText" class="muted"></p>
+          <div class="progress-track"><div id="todayReviewBar" class="progress-fill"></div></div>
+          <form id="dailyReviewForm" class="daily-review-form">
+            <label>What went well?<textarea name="wins" maxlength="1000" placeholder="What did you finish or learn?"></textarea></label>
+            <label>What got in the way?<textarea name="blockers" maxlength="1000" placeholder="Anything that slowed you down?"></textarea></label>
+            <label>Plan for tomorrow<textarea name="tomorrowPlan" maxlength="1000" placeholder="What will you focus on next?"></textarea></label>
+            <button class="primary-btn" type="submit">Save today's check-in</button>
+          </form>
+          <p id="dailyReviewSaved" class="muted" aria-live="polite"></p>
+        </article>
+        <article class="analytics-card"><h3>Weekly productivity</h3><p class="muted">Problems solved and tasks completed per day</p><div id="weeklyChart" class="chart-list"></div><div class="chart-legend"><span><i class="legend-dsa"></i>DSA solved</span><span><i class="legend-task"></i>Tasks completed</span></div></article>
+        <article class="analytics-card"><h3>DSA progress by topic</h3><p class="muted">Solved problems out of total tracked</p><div id="topicChart" class="chart-list"></div></article>
+        <article class="analytics-card"><h3>Task completion</h3><p id="taskStatsText" class="muted"></p><div class="progress-track"><div id="taskProgressBar" class="progress-fill"></div></div></article>
+        <article class="analytics-card"><h3>Internship applications</h3><p id="internshipStatsText" class="muted"></p><div id="internshipChart" class="chart-list"></div></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
+
